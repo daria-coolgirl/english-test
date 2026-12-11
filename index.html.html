@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Test — Food, Restaurants & Daily Routines</title>
+<style>
+:root{--navy:#3f5838;--blue:#b94b32;--pale:#fff1df;--green:#547a42;--red:#b33b3b;--ink:#382f27;--muted:#786b5d}
+*{box-sizing:border-box}
+body{margin:0;background:#fbf3e7;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;background-image:radial-gradient(#e9d8bd 0.7px,transparent 0.7px);background-size:18px 18px}
+.wrap{max-width:850px;margin:28px auto;padding:0 16px}
+header{background:linear-gradient(125deg,#405b37,#6c8144);color:#fff;padding:28px;border-radius:18px;margin-bottom:18px;position:relative;overflow:hidden;border-bottom:6px solid #d96a43}
+header h1{margin:0 0 5px;font-size:30px;letter-spacing:.5px} header:after{content:"🥑  🍋  🍅  🥦";position:absolute;right:22px;bottom:10px;font-size:27px;opacity:.95}
+header p{margin:0;color:#d9e8ee}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{background:#fff0d9;color:#65452e;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:bold}
+.card{background:#fffdf9;border:1px solid #eadbc6;border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 4px 14px #74533312}
+h2{font-size:21px;margin:0 0 5px;color:#405b37} .card h2:before{content:"🍽️ ";font-size:18px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.points{float:right;color:var(--blue);font-size:13px;font-weight:bold}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid #dfcbb1;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #8bc4db;border-color:var(--blue)}
+.question{padding:12px 0;border-bottom:1px solid #e8edef}
+.question:last-child{border-bottom:0}
+.question p{margin:0 0 7px;font-weight:600}
+.wordbank{background:var(--pale);padding:12px;border-radius:8px;margin:12px 0;font-size:14px}
+.conversation{background:#f7f9fa;padding:14px;border-radius:9px;margin:12px 0}
+textarea{min-height:155px;resize:vertical}
+.counter{font-size:13px;color:var(--muted);text-align:right;margin-top:5px}
+button{border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:#c65337;color:#fff}.secondary{background:#e9efdf;color:#405b37}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.progress{height:8px;background:#e6ecef;border-radius:20px;overflow:hidden;margin:8px 0 15px}
+.progress>div{height:100%;width:0;background:#6c914f;transition:width .2s}
+.hidden{display:none!important}
+.result-score{background:#fff1df;border:1px solid #ead4b5;padding:20px;border-radius:12px;text-align:center;margin:15px 0}
+.result-score strong{display:block;font-size:38px;color:var(--green)}
+.review-item{padding:10px 0;border-bottom:1px solid #e8edef}
+.correct{color:var(--green);font-weight:bold}.incorrect{color:var(--red);font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){header h1{font-size:24px}.card{padding:17px}.wrap{margin:12px auto}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}header,.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.actions,.no-print{display:none!important}.hidden{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ENGLISH TEST</h1>
+  <p>Food • Restaurants • Daily Routines</p>
+  <div class="tags"><span class="tag">A2</span><span class="tag">15–18 minutes</span><span class="tag">31 points</span></div>
+</header>
+
+<form id="testForm">
+<section class="card">
+  <h2>Student information</h2>
+  <label for="student">Student's name</label>
+  <input id="student" name="student" type="text" placeholder="Enter your name" required>
+</section>
+
+<section class="card">
+  <span class="points">5 points</span>
+  <h2>Exercise 1. Vocabulary</h2>
+  <p class="sub">Complete the sentences with the correct food or restaurant vocabulary. There is NO word bank.</p>
+  <div id="vocab"></div>
+</section>
+
+<section class="card">
+  <span class="points">5 points</span>
+  <h2>Exercise 2. Food & Quantifiers</h2>
+  <p class="sub">Choose the correct option.</p>
+  <div id="quantifiers"></div>
+</section>
+
+<section class="card">
+  <span class="points">5 points</span>
+  <h2>Exercise 3. Present Simple & Adverbs of Frequency</h2>
+  <p class="sub">Choose the correct verb form and word order.</p>
+  <div id="present"></div>
+</section>
+
+<section class="card">
+  <span class="points">3 points</span>
+  <h2>Exercise 4A. Restaurant English</h2>
+  <p class="sub">Complete the conversation by choosing the correct phrase.</p>
+  <div class="conversation">
+    <p><b>Waiter:</b> Are you ready to order?</p>
+    <p><b>Customer:</b> Yes, <span class="blank">_____</span> the salmon in a cream sauce, please.</p>
+    <p><b>Waiter:</b> Certainly. Would you like any side dishes?</p>
+    <p><b>Customer:</b> <span class="blank">_____</span> some seasonal vegetables, please.</p>
+    <p><b>Waiter:</b> I'm sorry, <span class="blank">_____</span> lemonade left.</p>
+    <p><b>Customer:</b> No problem. Can I have sparkling water, please?</p>
+  </div>
+  <div id="restaurant"></div>
+</section>
+
+<section class="card">
+  <span class="points">8 points</span>
+  <h2>Exercise 4B. Verb patterns</h2>
+  <p class="sub">Choose the correct form of the verb. Pay attention to like, love, hate and enjoy.</p>
+  <div id="patterns"></div>
+</section>
+
+<section class="card">
+  <span class="points">5 points</span>
+  <h2>Exercise 5. Writing</h2>
+  <p class="sub">Write 50–70 words about your eating habits and free time. Include ALL the points below:</p>
+  <ul>
+    <li>What you usually eat for breakfast, lunch or dinner.</li>
+    <li>At least 4 food words from the vocabulary list.</li>
+    <li>Two adverbs of frequency.</li>
+    <li>One negative sentence in Present Simple.</li>
+    <li>One sentence with like / love / enjoy / hate + verb-ing.</li>
+    <li>One sentence about ordering food in a restaurant.</li>
+  </ul>
+  <label for="writing">Your text</label>
+  <textarea id="writing" placeholder="I usually have ... for breakfast. I sometimes ..."></textarea>
+  <div class="counter"><span id="wordCount">0</span> words (aim for 50–70)</div>
+  <p class="small">The writing task is assessed by the teacher (0–5 points). It is not included in the automatic score.</p>
+</section>
+
+<section class="card no-print">
+  <h2>Ready to finish?</h2>
+  <p class="sub">Your answers will be checked automatically. After submitting, you will see your score and can save a result document.</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="small" id="progressText">0 of 26 objective questions answered</p>
+  <button class="primary" type="submit">Finish test & check answers</button>
+</section>
+</form>
+
+<section class="card hidden" id="results" aria-live="polite">
+  <h2>Test results</h2>
+  <p id="resultStudent"></p>
+  <div class="result-score">
+    <span>Automatic score</span>
+    <strong id="score">0 / 26</strong>
+    <span id="percent"></span>
+    <p class="small">Writing: teacher assessment required (0–5 points). Maximum total: 31 points.</p>
+  </div>
+  <h3>Answer review</h3>
+  <div id="review"></div>
+  <h3>Student's writing</h3>
+  <div id="writingResult" class="wordbank"></div>
+  <div class="actions no-print">
+    <button class="primary" id="download" type="button">Download result document (.txt)</button>
+    <button class="secondary" id="print" type="button">Print / Save as PDF</button>
+  </div>
+  <p class="small">Your result is generated in this browser. Download the report to keep a copy; it is not automatically sent to the teacher or stored on a server.</p>
+</section>
+<footer>English A2 • Food, Restaurants & Daily Routines</footer>
+</div>
+
+<script>
+const groups = {
+vocab:[
+ ["v1","A long green vegetable, similar in shape to a cucumber.","courgette"],
+ ["v2","Small seafood animals often served with rice.","prawns"],
+ ["v3","A purple vegetable often used in Mediterranean dishes.","aubergine"],
+ ["v4","Green leaves used as the main ingredient in a salad.","lettuce"],
+ ["v5","An additional payment for the service in a restaurant.","service charge"]
+],
+quantifiers:[
+ ["g1","We haven't got ___ bread, but we've got ___ eggs.",["a) some / any","b) any / some","c) a / some"],"b) any / some"],
+ ["g2","I'd like ___ salmon and ___ green salad, please.",["a) a / a","b) some / a","c) any / some"],"b) some / a"],
+ ["g3","There aren't ___ mushrooms left. Can we order ___ potatoes?",["a) any / some","b) some / any","c) a lot / any"],"a) any / some"],
+ ["g4","How ___ lemonade do you drink?",["a) many","b) much","c) often"],"b) much"],
+ ["g5","My sister usually eats ___ strawberries after dinner.",["a) a lot of","b) much","c) any"],"a) a lot of"]
+],
+present:[
+ ["p1","My brother ___ (go) running before work. (usually)",["usually go","usually goes","goes usually"],"usually goes"],
+ ["p2","She ___ broccoli because she doesn't like it.",["don't eat","doesn't eat","doesn't eats"],"doesn't eat"],
+ ["p3","How often ___ your emails?",["do you check","does you check","you check"],"do you check"],
+ ["p4","Tom ___ breakfast at home. (never / have)",["never have","never has","has never"],"never has"],
+ ["p5","My parents ___ shopping on Saturdays. (often)",["often goes","often go","go often"],"often go"]
+],
+restaurant:[
+ ["r1","1. Yes, ___ the salmon.",["I'd like","Can I have any","I'm afraid"],"I'd like"],
+ ["r2","2. ___ some seasonal vegetables, please.",["Could we have","Are you ready","Would you like"],"Could we have"],
+ ["r3","3. ___ lemonade left.",["I like","I'm afraid we don't have any","Could we have"],"I'm afraid we don't have any"]
+],
+patterns:[
+ ["b1","I like ___ thirty. (be)",["being","be","to being"],"being"],
+ ["b2","My brother likes ___ things in boxes. (put)",["put","putting","puts"],"putting"],
+ ["b3","We love ___ picnics in the park. (have)",["have","having","has"],"having"],
+ ["b4","They love ___ in the sea in summer. (swim)",["swimming","swim","to swimming"],"swimming"],
+ ["b5","She hates ___ goodbye to her friends. (say)",["say","says","saying"],"saying"],
+ ["b6","I hate ___ shoes because it takes too long. (choose)",["choosing","choose","chooses"],"choosing"],
+ ["b7","He enjoys ___ films at the weekend. (watch)",["watch","watching","watches"],"watching"],
+ ["b8","My parents enjoy ___ in hotels when they travel. (sleep)",["sleep","sleeps","sleeping"],"sleeping"]
+]
+};
+const allQuestions = Object.values(groups).flat();
+const form=document.getElementById('testForm');
+function renderSelectGroup(targetId, items){
+ const root=document.getElementById(targetId);
+ items.forEach(([id,q,opts])=>{
+  const div=document.createElement('div');div.className='question';
+  const p=document.createElement('p');p.textContent=q;div.appendChild(p);
+  const sel=document.createElement('select');sel.name=id;sel.id=id;sel.required=true;
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose an answer';sel.appendChild(placeholder);
+  opts.forEach(o=>{const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op)});
+  div.appendChild(sel);root.appendChild(div);
+ });
+}
+function renderVocab(){
+ const root=document.getElementById('vocab');
+ groups.vocab.forEach(([id,q])=>{
+  const div=document.createElement('div');div.className='question';
+  const label=document.createElement('label');label.htmlFor=id;label.textContent=q;div.appendChild(label);
+  const input=document.createElement('input');input.type='text';input.id=id;input.name=id;input.autocomplete='off';input.required=true;input.placeholder='Your answer';div.appendChild(input);
+  root.appendChild(div);
+ });
+}
+renderVocab();
+renderSelectGroup('quantifiers',groups.quantifiers.map(([id,q,o])=>[id,q,o]));
+renderSelectGroup('present',groups.present.map(([id,q,o])=>[id,q,o]));
+renderSelectGroup('restaurant',groups.restaurant.map(([id,q,o])=>[id,q,o]));
+renderSelectGroup('patterns',groups.patterns.map(([id,q,o])=>[id,q,o]));
+function normalize(s){return String(s||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+function getWordCount(s){return s.trim()?s.trim().split(/\s+/).length:0}
+const writing=document.getElementById('writing');
+writing.addEventListener('input',()=>document.getElementById('wordCount').textContent=getWordCount(writing.value));
+form.addEventListener('input',()=>{
+ const answered=allQuestions.filter(([id])=>String(form.elements[id]?.value||'').trim()).length;
+ document.getElementById('progressText').textContent=`${answered} of ${allQuestions.length} objective questions answered`;
+ document.getElementById('progressBar').style.width=(answered/allQuestions.length*100)+'%';
+});
+let reportText='';
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const student=document.getElementById('student').value.trim();
+ if(!student){document.getElementById('student').focus();return}
+ let score=0;const review=document.getElementById('review');review.innerHTML='';
+ const lines=[];
+ allQuestions.forEach(([id,q,opts,correct])=>{
+  const field=form.elements[id];const given=field?field.value:'';
+  const expected=correct || groups.vocab.find(x=>x[0]===id)[2];
+  const ok=normalize(given)===normalize(expected);
+  if(ok)score++;
+  const row=document.createElement('div');row.className='review-item';
+  const title=document.createElement('div');title.textContent=id.toUpperCase()+': '+q;row.appendChild(title);
+  const answer=document.createElement('div');answer.className=ok?'correct':'incorrect';
+  answer.textContent=(ok?'✓ ':'✗ ')+'Your answer: '+(given||'No answer');
+  row.appendChild(answer);
+  if(!ok){const corr=document.createElement('div');corr.className='small';corr.textContent='Correct answer: '+expected;row.appendChild(corr)}
+  review.appendChild(row);
+  lines.push(`${id.toUpperCase()} | ${q}\nYour answer: ${given||'No answer'}\nCorrect answer: ${expected}\nResult: ${ok?'Correct':'Incorrect'}`);
+ });
+ const wc=getWordCount(writing.value);
+ document.getElementById('resultStudent').textContent='Student: '+student;
+ document.getElementById('score').textContent=score+' / '+allQuestions.length;
+ document.getElementById('percent').textContent=Math.round(score/allQuestions.length*100)+'%';
+ document.getElementById('writingResult').textContent=writing.value||'No written answer submitted.';
+ reportText=`ENGLISH TEST — STUDENT RESULT\nStudent: ${student}\nAutomatic score: ${score}/${allQuestions.length} (${Math.round(score/allQuestions.length*100)}%)\nWriting: ${wc} words — teacher assessment required (0–5 points)\nMaximum total: 31 points\n\nSTUDENT WRITING:\n${writing.value||'No written answer submitted.'}\n\nANSWER REVIEW:\n${lines.join('\n\n')}\n\nGenerated: ${new Date().toLocaleString()}`;
+ document.getElementById('results').classList.remove('hidden');
+ form.querySelectorAll('input,select,textarea,button[type=submit]').forEach(el=>el.disabled=true);
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('download').addEventListener('click',()=>{
+ const blob=new Blob([reportText],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='English_Test_Result_'+(document.getElementById('student').value.trim().replace(/[^a-z0-9а-яё_-]+/gi,'_')||'student')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+document.getElementById('print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
